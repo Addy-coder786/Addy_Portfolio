@@ -69,9 +69,9 @@ export const about = {
   /** Scroll-lit statement. Each segment can carry a highlight colour (see About.tsx). */
   statement: [
     { text: "I'm Adnan. I take messy problem statements and turn them into working technology:" },
-    { text: 'street-level flood forecasts for Mumbai,', tone: 'steel' },
-    { text: 'sign language translated in real time,', tone: 'lilac' },
-    { text: 'queues nobody has to stand in.', tone: 'brass' },
+    { text: 'full-stack web apps,', tone: 'steel' },
+    { text: 'applied machine learning,', tone: 'lilac' },
+    { text: 'hardware that talks to software.', tone: 'brass' },
     { text: 'Then I take them on stage.' },
   ],
   paragraphs: [
