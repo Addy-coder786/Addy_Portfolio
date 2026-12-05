@@ -39,7 +39,7 @@ export const projects: Project[] = [
     live: 'https://code-craft-floodnet.vercel.app',
     github: 'https://github.com/Addy-coder786/CodeCraft_Floodnet',
     award: '1st Place, Code Craft 2026 · Best Open-Source AI Project',
-    builtWith: 'Team Bit Flare',
+    builtWith: 'Team Bitflare',
     metrics: [
       { value: '2,978', label: 'street segments forecast' },
       { value: '10 m', label: 'terrain grid from MCGM GIS' },
@@ -121,14 +121,14 @@ export const projects: Project[] = [
   // ------------------------------------------------------- Web development
   {
     id: 'bitflare-site',
-    name: 'Bit Flare Website',
-    fullName: 'Team Bit Flare — Team Website',
+    name: 'Bitflare Website',
+    fullName: 'Team Bitflare — Team Website',
     tier: 'lab',
     group: 'web',
     category: 'Web · Three.js · Cloudflare',
     tagline: 'The team’s home on the web.',
     summary:
-      'The public site for Team Bit Flare: a Three.js landing page, the 2026 hackathon results with event photos, and the team’s projects. It runs on Cloudflare Pages, with Pages Functions and a D1 SQL database.',
+      'The public site for Team Bitflare: a Three.js landing page, the 2026 hackathon results with event photos, and the team’s projects. It runs on Cloudflare Pages, with Pages Functions and a D1 SQL database.',
     problem:
       'A student hackathon team needs one place where organisers, sponsors and recruiters can see who is on the team, what it has built and what it has won.',
     solution:
@@ -142,8 +142,8 @@ export const projects: Project[] = [
     ],
     stack: ['Three.js', 'JavaScript', 'HTML & CSS', 'Cloudflare Pages', 'Pages Functions', 'D1 (SQL)'],
     images: [
-      img('bitflare-site-1.webp', 'Team Bit Flare website landing page with the team emblem'),
-      img('bitflare-site-2.webp', 'Team Bit Flare hackathon wins page listing 2026 results'),
+      img('bitflare-site-1.webp', 'Team Bitflare website landing page with the team emblem'),
+      img('bitflare-site-2.webp', 'Team Bitflare hackathon wins page listing 2026 results'),
     ],
     status: 'Live',
     live: 'https://bitflareclub.pages.dev',
@@ -207,7 +207,7 @@ export const projects: Project[] = [
       img('switchify-2.webp', 'Switchify dashboard showing relays and energy use'),
     ],
     status: 'Hackathon prototype',
-    builtWith: 'Team Bit Flare',
+    builtWith: 'Team Bitflare',
   },
   {
     id: 'siltloop',
@@ -274,7 +274,7 @@ export const projects: Project[] = [
     status: 'Ideathon prototype',
     live: 'https://feederfleet.vercel.app',
     github: 'https://github.com/Addy-coder786/feederfleet',
-    builtWith: 'Team Bit Flare',
+    builtWith: 'Team Bitflare',
     metrics: [
       { value: '922 → 836 kW', label: 'feeder peak, demo scenario' },
       { value: '−9.4%', label: 'peak reduction in the demo' },
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     ],
     status: 'Hackathon prototype',
     github: 'https://github.com/Addy-coder786/Parivaar_Saathi',
-    builtWith: 'Team Bit Flare',
+    builtWith: 'Team Bitflare',
   },
   {
     id: 'sajag',
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     status: 'Hackathon prototype',
     live: 'https://sajag.adnan2005t.workers.dev',
     github: 'https://github.com/Addy-coder786/Sajag',
-    builtWith: 'Team Bit Flare',
+    builtWith: 'Team Bitflare',
   },
 ]
 

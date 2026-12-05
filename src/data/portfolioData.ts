@@ -24,7 +24,7 @@ export const profile = {
    * Set to a file in /public (e.g. '/Adnan_Shaikh_Resume.pdf') to show
    * every "Download resume" button. Left null until a PDF is added.
    */
-  resumeUrl: null as string | null,
+  resumeUrl: '/Adnan_Shaikh_Resume.pdf' as string | null,
 }
 
 export const links = {
@@ -44,7 +44,7 @@ export const navItems: NavItem[] = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'achievements', label: 'Achievements' },
-  { id: 'bitflare', label: 'Bit Flare' },
+  { id: 'bitflare', label: 'Bitflare' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -61,7 +61,7 @@ export const education = {
   degree: 'B.E. in Computer Engineering',
   stage: 'Third Year (TE)',
   graduation: 'Expected 2028',
-  cgpa: '8.9 / 10',
+  cgpa: '8.66 / 10',
   coursework: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
 }
 
@@ -75,9 +75,9 @@ export const about = {
     { text: 'Then I take them on stage.' },
   ],
   paragraphs: [
-    'I’m in my third year of Computer Engineering at Keystone School of Engineering, Pune (SPPU), with a CGPA of 8.9.',
+    'I’m in my third year of Computer Engineering at Keystone School of Engineering, Pune (SPPU), with a CGPA of 8.66.',
     'Most of what I build starts as a hackathon brief and ends as something you can use: a FastAPI service, a React front end, a trained PyTorch model, or a Raspberry Pi retrofit for the switchboard already on your wall.',
-    `In 2026 I founded Team Bit Flare with four other builders. We took ${achievementStats.firsts} first places that season, including two MIT national hackathon titles. I’m also President of ACES, Keystone’s computer engineering students’ association.`,
+    `In 2026 I founded Team Bitflare with four other builders. We took ${achievementStats.firsts} first places that season, including two MIT national hackathon titles. I’m also President of ACES, Keystone’s computer engineering students’ association.`,
   ],
   interests: [
     { label: 'Full-stack systems', tone: 'steel' },
@@ -106,7 +106,7 @@ export const timeline: TimelineItem[] = [
     id: 'bitflare',
     period: '2026 — Present',
     title: 'Founder & Team Lead',
-    org: 'Team Bit Flare, Pune',
+    org: 'Team Bitflare, Pune',
     kind: 'leadership',
     points: [
       'Founded and lead a 5-member student engineering team building AI, web and IoT prototypes',
@@ -144,7 +144,7 @@ export const timeline: TimelineItem[] = [
     org: 'Keystone School of Engineering · SPPU',
     kind: 'education',
     points: [
-      'Currently in Third Year (TE) · CGPA 8.9 / 10',
+      'Currently in Third Year (TE) · CGPA 8.66 / 10',
       'Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks',
     ],
   },

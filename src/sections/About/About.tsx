@@ -13,7 +13,7 @@ import { Pin, Tape } from '../../components/props/Props'
 
 /** Circular label that slowly spins around the portrait's corner. */
 function SpinBadge() {
-  const text = 'FOUNDER · TEAM BIT FLARE · PUNE · 2026 · '
+  const text = 'FOUNDER · TEAM BITFLARE · PUNE · 2026 · '
   return (
     <div aria-hidden className="absolute -right-5 -top-5 z-20 size-28 sm:-right-8 sm:-top-8 sm:size-32">
       <svg viewBox="0 0 100 100" className="spin-slow size-full">
@@ -109,7 +109,7 @@ export function About() {
     { k: 'Year', v: education.stage, tone: TONE.lilac },
     { k: 'CGPA', v: education.cgpa, tone: TONE.brass },
     { k: 'Graduating', v: education.graduation.replace('Expected ', ''), tone: TONE.sage },
-    { k: 'Leads', v: 'Bit Flare · ACES', tone: TONE.copper },
+    { k: 'Leads', v: 'Bitflare · ACES', tone: TONE.copper },
   ]
 
   return (

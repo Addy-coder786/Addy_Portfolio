@@ -57,7 +57,7 @@ All content lives in `src/data/`; components only read from it.
 | `projects.ts` | Every project: problem, solution, features, stack, images, live / GitHub links. Flagships first, then `group`: web, hardware or software |
 | `achievements.ts` | 2026 season results; stats are computed from this list |
 | `skills.ts` | Skill clusters and the evidence for each skill |
-| `bitflare.ts` | Team Bit Flare identity, team and the projects featured in its section |
+| `bitflare.ts` | Team Bitflare identity, team and the projects featured in its section |
 
 Links and the resume button only render when a value is set.
 

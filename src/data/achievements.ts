@@ -3,7 +3,7 @@ import type { Achievement } from './types'
 const win = (file: string) => `/assets/wins/${file}.webp`
 
 /**
- * Team Bit Flare's 2026 season, as published at bitflareclub.pages.dev/hackathons.
+ * Team Bitflare's 2026 season, as published at bitflareclub.pages.dev/hackathons.
  * `headline: true` marks wins Adnan lists on his own resume.
  * `vault: true` adds a result to the photo vault (headline wins and first places are always in it).
  * Prizes are listed only where confirmed.
@@ -205,7 +205,7 @@ export const achievements: Achievement[] = [
     date: '2026-08-22',
     dateLabel: '22 Aug 2026',
     location: 'Pune',
-    detail: 'A second Bit Flare squad reached the finals of the same event.',
+    detail: 'A second Bitflare squad reached the finals of the same event.',
     image: win('mit-irs-finalist'),
   },
   {

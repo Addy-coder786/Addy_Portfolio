@@ -140,7 +140,7 @@ export function Resume() {
                 </span>
               )
             })}
-            <span className="r-muted">. * Built with Team Bit Flare.</span>
+            <span className="r-muted">. * Built with Team Bitflare.</span>
           </p>
         </section>
 
@@ -169,7 +169,7 @@ export function Resume() {
                 </li>
               ))}
               <li className="r-muted">
-                All in 2026 with Team Bit Flare; {achievementStats.results} results in total.
+                All in 2026 with Team Bitflare; {achievementStats.results} results in total.
               </li>
             </ul>
           </section>

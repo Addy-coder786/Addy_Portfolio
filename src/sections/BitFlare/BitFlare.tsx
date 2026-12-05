@@ -76,12 +76,12 @@ export function BitFlare() {
     >
       <div aria-hidden className="bg-dots-ink pointer-events-none absolute inset-0 opacity-40" />
       <div className="container-x relative">
-        <SectionLabel index="06" title="Team Bit Flare" chapter="The collective" tone="light" accent={TONE.copper} />
+        <SectionLabel index="06" title="Team Bitflare" chapter="The collective" tone="light" accent={TONE.copper} />
 
         <div className="mt-10 flex items-center gap-4">
-          <img src={bitflare.logo} alt="Team Bit Flare logo" width={56} height={56} className="size-14 rounded-xl bg-void object-contain p-1" />
+          <img src={bitflare.logo} alt="Team Bitflare logo" width={56} height={56} className="size-14 rounded-xl bg-void object-contain p-1" />
           <h2 id="bitflare-title" className="font-mono text-sm font-bold tracking-[0.22em] uppercase">
-            Team Bit Flare · Pune
+            Team Bitflare · Pune
           </h2>
         </div>
       </div>

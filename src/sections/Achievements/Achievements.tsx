@@ -44,7 +44,7 @@ function VaultCard({ a, i }: { a: Achievement; i: number }) {
       <div className="relative aspect-[4/3.3] overflow-hidden">
         <img
           src={a.image}
-          alt={`Team Bit Flare at ${a.event}`}
+          alt={`Team Bitflare at ${a.event}`}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]"
@@ -183,7 +183,7 @@ export function Achievements() {
           <div className="lg:col-span-8">
             <SectionLabel index="05" title="Achievements" chapter="The 2026 season" accent={TONE.brass} />
             <h2 id="achievements-title" className="sr-only">
-              Achievements: {achievementStats.results} results and {achievementStats.firsts} first places in 2026 with Team Bit Flare
+              Achievements: {achievementStats.results} results and {achievementStats.firsts} first places in 2026 with Team Bitflare
             </h2>
             <div aria-hidden className="mt-10 border-t border-white/10">
               {score.map((s) => (
@@ -210,7 +210,7 @@ export function Achievements() {
         </div>
         <Reveal>
           <p className="lede mt-10 max-w-2xl text-bone/85">
-            One season with Team Bit Flare: college hackathons, pitch competitions and two national finals with MIT India, in Pune
+            One season with Team Bitflare: college hackathons, pitch competitions and two national finals with MIT India, in Pune
             and New Delhi.
           </p>
         </Reveal>
@@ -290,7 +290,7 @@ export function Achievements() {
           ))}
         </ul>
         <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-bone/78">
-          Results as published by Team Bit Flare. Photos from the events.
+          Results as published by Team Bitflare. Photos from the events.
           <a href={links.bitflareWins} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-bone/90 underline-offset-4 hover:text-brass hover:underline">
             See the team’s record <ArrowUpRight className="size-3.5" aria-hidden />
           </a>

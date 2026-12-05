@@ -53,7 +53,7 @@ export function Footer() {
             <li><a href={links.email} className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Email</a></li>
             <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">LinkedIn</a></li>
             <li><a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">GitHub</a></li>
-            <li><a href={links.bitflare} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Bit Flare</a></li>
+            <li><a href={links.bitflare} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Bitflare</a></li>
             <li><a href={links.privacyPage} className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Privacy</a></li>
           </ul>
         </nav>

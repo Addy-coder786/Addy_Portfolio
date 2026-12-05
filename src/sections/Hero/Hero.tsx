@@ -185,7 +185,7 @@ export function Hero() {
                 Third-year Computer Engineering student in Pune. I build full-stack and applied ML systems
                 <span className="max-sm:hidden">, from a street-level flood nowcaster for Mumbai to a real-time sign-language translator</span>.
                 I founded{' '}
-                <span className="text-bone">Team Bit Flare</span>: {achievementStats.firsts} first places and{' '}
+                <span className="text-bone">Team Bitflare</span>: {achievementStats.firsts} first places and{' '}
                 {achievementStats.national} national titles in 2026.
               </p>
               <div data-hero-actions className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-9">

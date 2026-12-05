@@ -76,7 +76,7 @@ function Emblem({ frozen }: { frozen: boolean }) {
   )
 }
 
-/** Team Bit Flare emblem: a lightning core inside a chip, wrapped in orbit rings. Lazy-loaded. */
+/** Team Bitflare emblem: a lightning core inside a chip, wrapped in orbit rings. Lazy-loaded. */
 export default function BitFlareEmblem({ active, reduced, tier }: { active: boolean; reduced: boolean; tier: Tier }) {
   const [dpr, monitor] = useAdaptiveDpr(tier)
   return (

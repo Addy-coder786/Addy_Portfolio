@@ -90,7 +90,7 @@ describe('projects', () => {
     expect(mudra.live).toBeUndefined()
   })
 
-  it('Bit Flare section features only existing projects', () => {
+  it('Bitflare section features only existing projects', () => {
     for (const id of bitflare.featuredProjectIds) expect(projectById(id), id).toBeDefined()
   })
 })

@@ -1,6 +1,6 @@
 import type { TeamMember } from './types'
 
-/** Team Bit Flare — a student-led technical team from Pune (bitflareclub.pages.dev). */
+/** Team Bitflare — a student-led technical team from Pune (bitflareclub.pages.dev). */
 export const bitflare = {
   logo: '/assets/logo.webp',
   headline: 'Engineering the future through rapid prototyping and scalable architecture.',
@@ -24,7 +24,7 @@ export const bitflare = {
     { name: 'Rohan Patil', role: 'Testing & Automation · Full-stack & UI engineer' },
   ] satisfies TeamMember[],
   /**
-   * Team builds featured in the Bit Flare section (ids from projects.ts).
+   * Team builds featured in the Bitflare section (ids from projects.ts).
    * The first two get image cards; the rest are listed as links.
    */
   featuredProjectIds: ['sajag', 'feederfleet', 'floodnet', 'parivaar-saathi', 'switchify'],

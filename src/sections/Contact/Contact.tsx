@@ -33,7 +33,7 @@ export function Contact() {
   const channels = [
     { label: 'LinkedIn', sub: 'in/shaikh-adnan', href: links.linkedin, icon: <LinkedInIcon size={22} />, tone: TONE.steel },
     { label: 'GitHub', sub: '@Addy-coder786', href: links.github, icon: <GitHubIcon size={22} />, tone: TONE.lilac },
-    { label: 'Team Bit Flare', sub: 'bitflareclub.pages.dev', href: links.bitflare, icon: <span className="font-mono text-sm font-bold">BF</span>, tone: TONE.copper },
+    { label: 'Team Bitflare', sub: 'bitflareclub.pages.dev', href: links.bitflare, icon: <span className="font-mono text-sm font-bold">BF</span>, tone: TONE.copper },
   ]
 
   return (
