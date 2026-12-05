@@ -61,7 +61,7 @@ export const education = {
   degree: 'B.E. in Computer Engineering',
   stage: 'Third Year (TE)',
   graduation: 'Expected 2028',
-  cgpa: '8.66 / 10',
+  cgpa: '8.9 / 10',
   coursework: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
 }
 
@@ -75,7 +75,7 @@ export const about = {
     { text: 'Then I take them on stage.' },
   ],
   paragraphs: [
-    'I’m in my third year of Computer Engineering at Keystone School of Engineering, Pune (SPPU), with a CGPA of 8.66.',
+    'I’m in my third year of Computer Engineering at Keystone School of Engineering, Pune (SPPU), with a CGPA of 8.9.',
     'Most of what I build starts as a hackathon brief and ends as something you can use: a FastAPI service, a React front end, a trained PyTorch model, or a Raspberry Pi retrofit for the switchboard already on your wall.',
     `In 2026 I founded Team Bit Flare with four other builders. We took ${achievementStats.firsts} first places that season, including two MIT national hackathon titles. I’m also President of ACES, Keystone’s computer engineering students’ association.`,
   ],
@@ -144,7 +144,7 @@ export const timeline: TimelineItem[] = [
     org: 'Keystone School of Engineering · SPPU',
     kind: 'education',
     points: [
-      'Currently in Third Year (TE) · CGPA 8.66 / 10',
+      'Currently in Third Year (TE) · CGPA 8.9 / 10',
       'Coursework: DSA, OOP, DBMS, Operating Systems, Computer Networks',
     ],
   },
