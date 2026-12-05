@@ -20,6 +20,8 @@ npm run check      # typecheck + lint + test + build: run before every deploy
 
 Set **`SITE_URL`** to the live address in the host's build settings, e.g. `SITE_URL=https://adnan.example`. With it, the build adds canonical links, absolute `og:image` / `twitter:image` URLs (needed for link previews on LinkedIn, WhatsApp and X), `sitemap.xml`, and a `Sitemap:` line in `robots.txt`. Without it the build warns and skips them.
 
+Optional: set **`CF_ANALYTICS_TOKEN`** to a Cloudflare Web Analytics site token (Cloudflare dashboard → Analytics & Logs → Web Analytics → Add a site). The build then adds the cookieless beacon to every page, allows it in the security policy, and updates `privacy.html` to say analytics are on. Without it the site has no analytics, and the privacy page says so. Don't use the dashboard's automatic injection instead: the security policy would block it.
+
 The build also writes `dist/_headers` (from `build/sitePlugin.ts`), which Cloudflare Pages and Netlify apply automatically:
 
 - Content-Security-Policy: scripts only from the site, plus the one inline colour-mode script pinned by its SHA-256 hash; fonts and images only from the site; no framing.

@@ -12,9 +12,20 @@ import type { Plugin } from 'vite'
  * - With SITE_URL set (e.g. `SITE_URL=https://example.com npm run build`): canonical
  *   links, absolute og:url / og:image / twitter:image, sitemap.xml and a Sitemap line
  *   in robots.txt. Social previews need absolute image URLs, so set it for production.
+ * - With CF_ANALYTICS_TOKEN set (a Cloudflare Web Analytics site token): the cookieless
+ *   beacon on every page, the CSP entries it needs, and a matching line on privacy.html.
+ *   Without it the site has no analytics and the privacy page says so.
  */
+const PAGES = ['/', '/resume.html', '/privacy.html']
+const BEACON_SRC = 'https://static.cloudflareinsights.com'
+const BEACON_API = 'https://cloudflareinsights.com'
+
 export function sitePlugin(): Plugin {
   const siteUrl = process.env.SITE_URL?.replace(/\/+$/, '')
+  const analyticsToken = process.env.CF_ANALYTICS_TOKEN?.trim()
+  if (analyticsToken && !/^[a-f0-9]{32}$/i.test(analyticsToken)) {
+    throw new Error('CF_ANALYTICS_TOKEN must be the 32-character site token from Cloudflare Web Analytics.')
+  }
   let outDir = 'dist'
   let assetsDir = 'assets'
 
@@ -32,6 +43,19 @@ export function sitePlugin(): Plugin {
       }
     },
     transformIndexHtml(html, ctx) {
+      html = html.replace(
+        '<!-- analytics-note -->',
+        analyticsToken
+          ? '<p>To see how many people visit and which pages they read, the site uses <strong>Cloudflare Web Analytics</strong>. It counts page views without cookies, without storing your IP address and without tracking you across other sites.</p>'
+          : '<p>The site uses <strong>no analytics</strong> and no tracking of any kind.</p>',
+      )
+      if (analyticsToken) {
+        html = html.replace(
+          '</body>',
+          `  <script defer src="${BEACON_SRC}/beacon.min.js" data-cf-beacon='{"token": "${analyticsToken}"}'></script>
+  </body>`,
+        )
+      }
       if (!siteUrl) return html
       const page = ctx.path === '/index.html' ? '/' : ctx.path
       const abs = (p: string) => `${siteUrl}${p}`
@@ -47,7 +71,7 @@ export function sitePlugin(): Plugin {
 
       // Hash every inline, executable script in the generated pages.
       const hashes = new Set<string>()
-      for (const page of ['index.html', 'resume.html', '404.html']) {
+      for (const page of ['index.html', 'resume.html', 'privacy.html', '404.html']) {
         for (const m of read(page).matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
           // Browsers hash the script text after HTML parsing, which turns CRLF into LF.
           const text = m[1].replace(/\r\n?/g, '\n')
@@ -57,12 +81,12 @@ export function sitePlugin(): Plugin {
 
       const csp = [
         "default-src 'self'",
-        `script-src 'self' ${[...hashes].join(' ')}`.trim(),
+        `script-src 'self' ${[...hashes].join(' ')}${analyticsToken ? ' ' + BEACON_SRC : ''}`.trim(),
         // React and Framer Motion set inline style attributes.
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",
         "font-src 'self'",
-        "connect-src 'self'",
+        `connect-src 'self'${analyticsToken ? ' ' + BEACON_API : ''}`,
         "worker-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",
@@ -95,7 +119,7 @@ export function sitePlugin(): Plugin {
 
       if (siteUrl) {
         const today = new Date().toISOString().slice(0, 10)
-        const urls = ['/', '/resume.html']
+        const urls = PAGES
           .map((p) => `  <url><loc>${siteUrl}${p}</loc><lastmod>${today}</lastmod></url>`)
           .join('\n')
         writeFileSync(

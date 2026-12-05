@@ -35,6 +35,7 @@ export const links = {
   bitflareWins: 'https://bitflareclub.pages.dev/hackathons',
   /** Printable one-page résumé built from this data (resume.html). */
   resumePage: '/resume.html',
+  privacyPage: '/privacy.html',
 }
 
 export const navItems: NavItem[] = [

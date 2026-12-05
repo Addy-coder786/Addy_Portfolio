@@ -135,7 +135,7 @@ describe('skills', () => {
 describe('pages', () => {
   const read = (f: string) => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 
-  it.each(['index.html', 'resume.html', 'public/404.html'])('%s has a title, lang and viewport, and no third-party scripts or fonts', (f) => {
+  it.each(['index.html', 'resume.html', 'privacy.html', 'public/404.html'])('%s has a title, lang and viewport, and no third-party scripts or fonts', (f) => {
     const html = read(f)
     expect(html).toMatch(/<html lang="en">/)
     expect(html).toMatch(/<title>[^<]{10,}<\/title>/)

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy — Adnan Shaikh</title>
+    <meta name="description" content="What this portfolio collects (almost nothing), what stays in your browser, and how to get in touch." />
+    <meta name="author" content="Adnan Shaikh" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin.woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        font-style: normal;
+        font-weight: 300 800;
+        font-stretch: 75% 100%;
+        font-display: swap;
+        src: url(/fonts/bricolage-grotesque-latin.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'Geist';
+        font-style: normal;
+        font-weight: 300 700;
+        font-display: swap;
+        src: url(/fonts/geist-latin.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/jetbrains-mono-latin.woff2) format('woff2');
+      }
+      :root {
+        --bg: #24509c;
+        --text: #f7f6f2;
+        --muted: #c8d5ec;
+        --accent: #ffe600;
+        --rule: rgb(255 255 255 / 0.18);
+        color-scheme: dark light;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f7f6f2;
+          --text: #0e1a33;
+          --muted: #3a4766;
+          --accent: #1f5beb;
+          --rule: rgb(14 26 51 / 0.15);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 400 1rem/1.65 'Geist', system-ui, sans-serif;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 56px 24px 80px;
+      }
+      .eyebrow {
+        margin: 0;
+        font: 400 0.75rem/1 'JetBrains Mono', ui-monospace, monospace;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font: 700 clamp(2.2rem, 7vw, 3.4rem) / 1 'Bricolage Grotesque', system-ui, sans-serif;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 36px 0 6px;
+        padding-top: 20px;
+        border-top: 1px solid var(--rule);
+        font: 650 1.2rem/1.3 'Bricolage Grotesque', system-ui, sans-serif;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      a {
+        color: var(--text);
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-bottom: 28px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/">← Back to the portfolio</a>
+      <p class="eyebrow">Last updated 5 December 2026</p>
+      <h1>Privacy</h1>
+      <p>This is a personal portfolio. It has no accounts, no forms and no ads, and it does not sell or share anything about you.</p>
+
+      <h2>What this site collects</h2>
+      <!-- analytics-note -->
+      <p>The site sets <strong>no cookies</strong> and loads nothing from other companies: fonts, images and code are all served from this site.</p>
+
+      <h2>What stays in your browser</h2>
+      <p>If you switch between light and dark mode, the choice is saved in your browser’s local storage (<code>color-mode</code>) so the site remembers it. It never leaves your device. Clearing your browser data removes it.</p>
+
+      <h2>Hosting</h2>
+      <p>Like any website, the hosting provider receives standard request information (such as your IP address and browser type) to deliver the pages and protect the site from abuse.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Project demos, GitHub, LinkedIn and the Team Bit Flare site are separate websites with their own privacy policies.</p>
+
+      <h2>Email</h2>
+      <p>If you email me, I use your address and message only to reply. Questions about this page: <a href="mailto:adnan2005t@gmail.com">adnan2005t@gmail.com</a>.</p>
+    </main>
+  </body>
+</html>
