@@ -13,3 +13,6 @@ dist
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Cloudflare build output (cf deploy)
+.cloudflare

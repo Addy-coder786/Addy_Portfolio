@@ -16,7 +16,8 @@ import type { Plugin } from 'vite'
  *   beacon on every page, the CSP entries it needs, and a matching line on privacy.html.
  *   Without it the site has no analytics and the privacy page says so.
  */
-const PAGES = ['/', '/resume.html', '/privacy.html']
+/** Public addresses: hosts serve resume.html at /resume (Cloudflare redirects the .html form there). */
+const PAGES = ['/', '/resume', '/privacy']
 const BEACON_SRC = 'https://static.cloudflareinsights.com'
 const BEACON_API = 'https://cloudflareinsights.com'
 
@@ -57,7 +58,7 @@ export function sitePlugin(): Plugin {
         )
       }
       if (!siteUrl) return html
-      const page = ctx.path === '/index.html' ? '/' : ctx.path
+      const page = ctx.path === '/index.html' ? '/' : ctx.path.replace(/\.html$/, '')
       const abs = (p: string) => `${siteUrl}${p}`
       return html
         .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")\/([^"]*)"/g, (_, head, p) => `${head}${abs('/' + p)}"`)

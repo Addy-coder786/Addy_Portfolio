@@ -36,9 +36,8 @@ describe('local files', () => {
   })
 
   it('every page linked from the data exists', () => {
-    for (const s of all.filter((s) => /^\/[\w-]+\.html$/.test(s))) {
-      expect(existsSync(new URL('../' + s.slice(1), import.meta.url)), s).toBe(true)
-    }
+    const pages = [portfolio.links.resumePage, portfolio.links.privacyPage]
+    for (const p of pages) expect(existsSync(new URL(`..${p}.html`, import.meta.url)), p).toBe(true)
   })
 })
 

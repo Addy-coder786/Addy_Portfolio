@@ -33,9 +33,9 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/shaikh-adnan-143978315',
   bitflare: 'https://bitflareclub.pages.dev',
   bitflareWins: 'https://bitflareclub.pages.dev/hackathons',
-  /** Printable one-page résumé built from this data (resume.html). */
-  resumePage: '/resume.html',
-  privacyPage: '/privacy.html',
+  /** Printable one-page résumé built from this data (resume.html, served as /resume). */
+  resumePage: '/resume',
+  privacyPage: '/privacy',
 }
 
 export const navItems: NavItem[] = [

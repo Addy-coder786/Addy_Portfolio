@@ -16,7 +16,16 @@ npm run check      # typecheck + lint + test + build: run before every deploy
 
 ## Deploy
 
-`dist/` is a static site with no backend, no database and no secrets. Deploy it to Cloudflare Pages or Netlify (build command `npm run build`, output `dist`).
+`dist/` is a static site with no backend, no database and no secrets.
+
+**Live:** https://adnan-shaikh.adnan2005t.workers.dev, an assets-only Cloudflare Worker (`cloudflare.config.ts`). To redeploy:
+
+```bash
+SITE_URL=https://adnan-shaikh.adnan2005t.workers.dev npm run build
+npx cf deploy ./dist
+```
+
+It works on Cloudflare Pages or Netlify too (build command `npm run build`, output `dist`).
 
 Set **`SITE_URL`** to the live address in the host's build settings, e.g. `SITE_URL=https://adnan.example`. With it, the build adds canonical links, absolute `og:image` / `twitter:image` URLs (needed for link previews on LinkedIn, WhatsApp and X), `sitemap.xml`, and a `Sitemap:` line in `robots.txt`. Without it the build warns and skips them.
 
