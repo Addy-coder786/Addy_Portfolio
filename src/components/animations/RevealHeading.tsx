@@ -1,5 +1,6 @@
 import { Fragment, useRef, type ReactNode, type ElementType } from 'react'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { playOnEnter } from '../../lib/reveal'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { cn } from '../../utils/cn'
 
@@ -34,7 +35,7 @@ export function RevealHeading({
   as: Tag = 'h2',
   className,
   lineClassName,
-  start = 'top 85%',
+  start,
   id,
   highlight,
 }: {
@@ -57,27 +58,28 @@ export function RevealHeading({
   useGSAP(
     () => {
       if (reduced || !ref.current) return
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start, once: true } })
+      const tl = gsap.timeline()
       ref.current.querySelectorAll<HTMLElement>('[data-line]').forEach((line, i) => {
         if (line.dataset.hl !== undefined) {
           tl.fromTo(
             line,
             { clipPath: 'inset(-20% 100% -20% 0%)' },
-            { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.9, ease: 'expo.inOut', clearProps: 'clipPath' },
-            i * 0.12,
+            { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.7, ease: 'expo.inOut', clearProps: 'clipPath' },
+            i * 0.08,
           )
         }
         const chars = line.querySelectorAll('[data-ch]')
         if (chars.length) {
           tl.from(
             chars,
-            { yPercent: 115, rotate: 8, duration: 1.1, ease: 'expo.out', stagger: 0.022 },
-            i * 0.12,
+            { yPercent: 115, rotate: 8, duration: 0.75, ease: 'expo.out', stagger: { amount: Math.min(0.3, chars.length * 0.015) } },
+            i * 0.08,
           )
         } else {
-          tl.from(line, { yPercent: 115, rotate: 3, duration: 1.2, ease: 'expo.out' }, i * 0.12)
+          tl.from(line, { yPercent: 115, rotate: 3, duration: 0.8, ease: 'expo.out' }, i * 0.08)
         }
       })
+      playOnEnter(tl, ref.current, start)
     },
     { scope: ref, dependencies: [reduced] },
   )

@@ -3,6 +3,7 @@ import { Briefcase, Flag, GraduationCap, Trophy } from 'lucide-react'
 import { timeline } from '../../data/portfolioData'
 import type { TimelineItem } from '../../data/types'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { revealFrom } from '../../lib/reveal'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { RevealHeading } from '../../components/animations/RevealHeading'
 import { SectionLabel } from '../../components/ui/SectionLabel'
@@ -32,14 +33,7 @@ export function Experience() {
         },
       )
       gsap.utils.toArray<HTMLElement>('[data-entry]').forEach((el) => {
-        gsap.from(el.querySelectorAll('[data-in]'), {
-          autoAlpha: 0,
-          y: 30,
-          duration: 1,
-          ease: 'expo.out',
-          stagger: 0.06,
-          scrollTrigger: { trigger: el, start: 'top 82%', once: true },
-        })
+        revealFrom(el.querySelectorAll('[data-in]'), { autoAlpha: 0, y: 24, stagger: 0.05 }, el)
         gsap.to(el, {
           scrollTrigger: {
             trigger: el,

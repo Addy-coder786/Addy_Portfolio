@@ -5,6 +5,7 @@ import { achievementStats } from '../../data/achievements'
 import { projectById } from '../../data/projects'
 import { links } from '../../data/portfolioData'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { revealFrom } from '../../lib/reveal'
 import { useDeviceTier } from '../../hooks/useDeviceTier'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { SectionLabel } from '../../components/ui/SectionLabel'
@@ -58,15 +59,8 @@ export function BitFlare() {
           },
         )
       })
-      gsap.from('[data-member]', {
-        y: 50,
-        autoAlpha: 0,
-        rotate: 2,
-        duration: 1,
-        ease: 'expo.out',
-        stagger: 0.08,
-        scrollTrigger: { trigger: '[data-team]', start: 'top 80%', once: true },
-      })
+      const team = section.current?.querySelector('[data-team]')
+      if (team) revealFrom('[data-member]', { y: 36, autoAlpha: 0, rotate: 2, stagger: 0.06 }, team)
     },
     { scope: section, dependencies: [reduced] },
   )

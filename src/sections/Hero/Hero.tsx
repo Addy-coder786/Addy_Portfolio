@@ -1,4 +1,4 @@
-import { lazy, useEffect, useRef } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
 import { ArrowDown, FileText, Move3d } from 'lucide-react'
 import { links, profile } from '../../data/portfolioData'
 import { GitHubIcon, LinkedInIcon } from '../../components/ui/BrandIcons'
@@ -20,7 +20,8 @@ import { LocalTime } from '../../components/ui/LocalTime'
 import { achievementStats } from '../../data/achievements'
 import { projects } from '../../data/projects'
 
-const EngineeringCore = lazy(() => import('../../scenes/EngineeringCore/EngineeringCore'))
+const loadCore = () => import('../../scenes/EngineeringCore/EngineeringCore')
+const EngineeringCore = lazy(loadCore)
 
 export function Hero() {
   const section = useRef<HTMLElement>(null)
@@ -31,6 +32,12 @@ export function Hero() {
   const introDone = useSceneStore((s) => s.introDone)
   const explore = useSceneStore((s) => s.explore)
   const webgl = tier !== 'low'
+  // The 3D core mounts after the headline has landed: compiling its shaders blocks the main
+  // thread, which would stutter the entrance. Its code starts downloading straight away.
+  const [coreOn, setCoreOn] = useState(false)
+  useEffect(() => {
+    if (webgl) void loadCore()
+  }, [webgl])
 
   // Scroll progress through the hero drives the camera dive and the copy hand-off.
   useGSAP(
@@ -62,12 +69,13 @@ export function Hero() {
       if (!introDone || !content.current) return
       if (reduced) {
         gsap.set('[data-hero-in]', { autoAlpha: 1, y: 0 })
+        setCoreOn(true)
         return
       }
       gsap.fromTo(
         '[data-hero-in]',
-        { autoAlpha: 0, y: 28 },
-        { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.06, delay: 0.1 },
+        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.05, onComplete: () => setCoreOn(true) },
       )
     },
     { scope: section, dependencies: [introDone, reduced] },
@@ -98,7 +106,7 @@ export function Hero() {
       <div className="sticky top-0 h-svh overflow-hidden">
         <SceneSlot
           className="absolute inset-0"
-          enabled={webgl}
+          enabled={webgl && coreOn}
           mountMargin="0px"
           fallback={<StaticCore interactive={!webgl} className="lg:[&>svg]:translate-x-[16%]" />}
           render={(active) => <EngineeringCore active={active} tier={tier} reduced={reduced} eventSource={section} />}

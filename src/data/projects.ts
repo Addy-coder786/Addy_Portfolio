@@ -70,7 +70,7 @@ export const projects: Project[] = [
       'Three.js avatar that signs typed or spoken text',
     ],
     stack: ['React', 'FastAPI', 'PyTorch', 'MediaPipe', 'WebSockets', 'Three.js'],
-    images: [],
+    images: [img('mudra-1.webp', 'MUDRA home screen: the 3D signing avatar beside the ISL sign to text to voice pipeline')],
     status: 'Prototype',
     metrics: [
       { value: '93.8%', label: 'word accuracy on held-out test streams' },

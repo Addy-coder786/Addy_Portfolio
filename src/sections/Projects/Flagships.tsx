@@ -81,61 +81,91 @@ function MudraVisual({ project, accent }: { project: Project; accent: string }) 
     const id = window.setInterval(() => setStep((s) => (s + 1) % PIPELINE.length), 900)
     return () => window.clearInterval(id)
   }, [seen, reduced])
+  const shot = project.images[0]
 
   return (
-    <div ref={ref} className="rounded-[22px] border border-white/10 bg-void p-5 sm:p-7">
-      <p className="eyebrow text-bone/78">Word accuracy · held-out test streams</p>
-      <div className="mt-6 space-y-5">
-        {[first, best].filter(Boolean).map((m, i) => (
-          <div key={m.label}>
-            <div className="flex items-baseline justify-between">
-              <span className="font-mono text-[0.66rem] tracking-[0.12em] text-bone/85 uppercase">
-                {i === 0 ? 'First model' : 'Latest model'}
-              </span>
-              <span
-                className={cn('font-display font-bold tracking-[-0.02em]', i === 1 ? 'text-4xl' : 'text-xl text-bone/85')}
-                style={i === 1 ? { color: accent } : undefined}
+    <div className="space-y-3">
+      {shot && (
+        <button
+          type="button"
+          onClick={() => openProject(project.id)}
+          data-cursor="Open"
+          aria-label={`Open ${project.name} case study`}
+          className="group block w-full overflow-hidden rounded-[22px] border border-white/10 bg-void p-1.5 text-left"
+        >
+          <div className="flex items-center gap-1.5 px-3 py-2">
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="size-2.5 rounded-full bg-white/15" />
+            <span className="ml-3 truncate font-mono text-[0.62rem] text-bone/78">MUDRA · home screen</span>
+          </div>
+          <div className="overflow-hidden rounded-[16px]">
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              loading="lazy"
+              decoding="async"
+              width={1627}
+              height={861}
+              className="aspect-[1627/861] w-full object-cover object-top transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+            />
+          </div>
+        </button>
+      )}
+      <div ref={ref} className="rounded-[22px] border border-white/10 bg-void p-5 sm:p-7">
+        <p className="eyebrow text-bone/78">Word accuracy · held-out test streams</p>
+        <div className="mt-6 space-y-5">
+          {[first, best].filter(Boolean).map((m, i) => (
+            <div key={m.label}>
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-[0.66rem] tracking-[0.12em] text-bone/85 uppercase">
+                  {i === 0 ? 'First model' : 'Latest model'}
+                </span>
+                <span
+                  className={cn('font-display font-bold tracking-[-0.02em]', i === 1 ? 'text-4xl' : 'text-xl text-bone/85')}
+                  style={i === 1 ? { color: accent } : undefined}
+                >
+                  {m.value}
+                </span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/8">
+                <div
+                  className="h-full rounded-full transition-[width] duration-[1.6s] ease-[var(--ease-out-expo)]"
+                  style={{
+                    width: seen || reduced ? m.value : '0%',
+                    background: i === 1 ? `linear-gradient(90deg, ${TONE.steel}, ${accent})` : alpha(TONE.bone, 0.3),
+                    transitionDelay: `${i * 250}ms`,
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10">
+          {[unseen, fewshot].filter(Boolean).map((m) => (
+            <div key={m.label} className="flex flex-col-reverse bg-carbon p-4">
+              <dt className="mt-1 text-[0.7rem] leading-tight text-bone/85">{m.label}</dt>
+              <dd className="font-display text-2xl font-bold tracking-[-0.015em] text-bone">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ol className="mt-6 grid grid-cols-3 gap-1.5 sm:grid-cols-5" aria-label="MUDRA pipeline">
+          {PIPELINE.map(({ icon: Icon, title, body }, i) => {
+            const on = step === i
+            return (
+              <li
+                key={title}
+                className="relative rounded-lg border p-2 transition-colors duration-300 sm:p-3"
+                style={{ borderColor: on ? accent : alpha(TONE.bone, 0.1), background: on ? alpha(accent, 0.12) : 'transparent' }}
               >
-                {m.value}
-              </span>
-            </div>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/8">
-              <div
-                className="h-full rounded-full transition-[width] duration-[1.6s] ease-[var(--ease-out-expo)]"
-                style={{
-                  width: seen || reduced ? m.value : '0%',
-                  background: i === 1 ? `linear-gradient(90deg, ${TONE.steel}, ${accent})` : alpha(TONE.bone, 0.3),
-                  transitionDelay: `${i * 250}ms`,
-                }}
-              />
-            </div>
-          </div>
-        ))}
+                <Icon className="size-4" style={{ color: on ? accent : alpha(TONE.bone, 0.6) }} aria-hidden />
+                <p className="mt-2 text-[0.7rem] font-semibold sm:text-sm">{title}</p>
+                <p className="mt-0.5 hidden text-[0.66rem] leading-snug text-bone/78 sm:block">{body}</p>
+              </li>
+            )
+          })}
+        </ol>
       </div>
-      <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10">
-        {[unseen, fewshot].filter(Boolean).map((m) => (
-          <div key={m.label} className="flex flex-col-reverse bg-carbon p-4">
-            <dt className="mt-1 text-[0.7rem] leading-tight text-bone/85">{m.label}</dt>
-            <dd className="font-display text-2xl font-bold tracking-[-0.015em] text-bone">{m.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <ol className="mt-6 grid grid-cols-5 gap-1.5" aria-label="MUDRA pipeline">
-        {PIPELINE.map(({ icon: Icon, title, body }, i) => {
-          const on = step === i
-          return (
-            <li
-              key={title}
-              className="relative rounded-lg border p-2 transition-colors duration-300 sm:p-3"
-              style={{ borderColor: on ? accent : alpha(TONE.bone, 0.1), background: on ? alpha(accent, 0.12) : 'transparent' }}
-            >
-              <Icon className="size-4" style={{ color: on ? accent : alpha(TONE.bone, 0.6) }} aria-hidden />
-              <p className="mt-2 text-[0.7rem] font-semibold sm:text-sm">{title}</p>
-              <p className="mt-0.5 hidden text-[0.66rem] leading-snug text-bone/78 sm:block">{body}</p>
-            </li>
-          )
-        })}
-      </ol>
     </div>
   )
 }

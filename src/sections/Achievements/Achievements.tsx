@@ -5,6 +5,7 @@ import type { Achievement } from '../../data/types'
 import { Tape } from '../../components/props/Props'
 import { links } from '../../data/portfolioData'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { revealFrom } from '../../lib/reveal'
 import { useDeviceTier } from '../../hooks/useDeviceTier'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { SectionLabel } from '../../components/ui/SectionLabel'
@@ -138,12 +139,7 @@ export function Achievements() {
         })
       })
       gsap.utils.toArray<HTMLElement>('[data-score]').forEach((row) => {
-        gsap.from(row, {
-          clipPath: 'inset(0 100% 0 0)',
-          duration: 1.3,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: row, start: 'top 85%', once: true },
-        })
+        revealFrom(row, { clipPath: 'inset(0 100% 0 0)', duration: 0.9 }, row)
       })
       return () => mm.revert()
     },

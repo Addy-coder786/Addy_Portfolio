@@ -29,3 +29,16 @@ if (target && /^[\w-]+$/.test(target)) {
   const ready = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }))
   Promise.all([ready, document.fonts?.ready]).then(() => setTimeout(go, 150))
 }
+
+/**
+ * Lazy images load only as they near the screen, so a fast scroll can catch them mid-load.
+ * Once the page is idle, fetch the rest in the background, unless the reader is saving data.
+ */
+type Conn = { saveData?: boolean; effectiveType?: string }
+const conn = (navigator as Navigator & { connection?: Conn }).connection
+if (!conn?.saveData && !/(^|-)2g$/.test(conn?.effectiveType ?? '')) {
+  const warm = () => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'))
+  const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2000))
+  const ready = document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => addEventListener('load', r, { once: true }))
+  ready.then(() => setTimeout(() => idle(warm), 1500))
+}

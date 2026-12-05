@@ -2,7 +2,8 @@ import { useRef } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { links, navItems, profile } from '../../data/portfolioData'
 import { scrollToId } from '../../lib/scroll'
-import { gsap, useGSAP } from '../../lib/gsap'
+import { useGSAP } from '../../lib/gsap'
+import { revealFrom } from '../../lib/reveal'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export function Footer() {
@@ -13,13 +14,7 @@ export function Footer() {
   useGSAP(
     () => {
       if (reduced) return
-      gsap.from('[data-fl]', {
-        yPercent: 100,
-        ease: 'expo.out',
-        duration: 1.4,
-        stagger: 0.04,
-        scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true },
-      })
+      if (ref.current) revealFrom('[data-fl]', { yPercent: 100, duration: 0.9, stagger: 0.03 }, ref.current)
     },
     { scope: ref, dependencies: [reduced] },
   )
