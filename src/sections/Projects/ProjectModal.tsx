@@ -51,6 +51,20 @@ export function ProjectModal() {
   }, [project])
 
   const images = project?.images ?? []
+  // Swipe between screenshots on touch screens (a horizontal drag of 40px or more).
+  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => {
+    swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+  }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = swipe.current
+    swipe.current = null
+    if (!start || images.length < 2) return
+    const dx = e.changedTouches[0].clientX - start.x
+    const dy = e.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    setSlide((s) => (dx < 0 ? (s + 1) % images.length : (s - 1 + images.length) % images.length))
+  }
   const accent = project ? TONE[projectTone(project.category)] : TONE.brass
 
   return (
@@ -93,7 +107,7 @@ export function ProjectModal() {
               </button>
             </div>
 
-            <div className="px-6 pb-10 pt-8 sm:px-10">
+            <div className="px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-8 sm:px-10">
               <h2 id="modal-title" className="display-md">
                 {project.fullName ?? project.name}
               </h2>
@@ -103,7 +117,11 @@ export function ProjectModal() {
 
               {images.length > 0 && (
                 <figure className="mt-8">
-                  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-void">
+                  <div
+                    className="relative touch-pan-y overflow-hidden rounded-2xl border border-white/10 bg-void"
+                    onTouchStart={onTouchStart}
+                    onTouchEnd={onTouchEnd}
+                  >
                     <img
                       key={images[slide].src}
                       src={images[slide].src}
@@ -134,6 +152,7 @@ export function ProjectModal() {
                   {images.length > 1 && (
                     <figcaption className="mt-2 font-mono text-xs text-bone/78" aria-live="polite">
                       Screen {slide + 1} of {images.length}
+                      <span className="pointer-fine:hidden"> · swipe for more</span>
                     </figcaption>
                   )}
                 </figure>

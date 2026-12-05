@@ -1,5 +1,5 @@
 import { lazy, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
 import { achievementStats, achievements, formatINR, sortedAchievements } from '../../data/achievements'
 import type { Achievement } from '../../data/types'
 import { Tape } from '../../components/props/Props'
@@ -78,25 +78,37 @@ function VaultCard({ a, i }: { a: Achievement; i: number }) {
   )
 }
 
-/** One compact result: placement, event, host and date, and the prize where confirmed. */
+/**
+ * One compact result: placement, event, host and date, and the prize where confirmed.
+ * Tap or click (or Enter) opens the one-line detail, so nothing is hidden behind a hover.
+ */
 function LedgerRow({ a }: { a: Achievement }) {
   return (
-    <li className="flex items-center gap-3 border-b border-white/8 py-3" title={a.detail}>
-      <span
-        className={cn(
-          'w-[6.75rem] shrink-0 rounded-full px-2 py-0.5 text-center font-mono text-[0.56rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase',
-          badge(a),
-        )}
-      >
-        {a.position}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.95rem] font-medium text-bone">{a.event}</span>
-        <span className="block truncate text-xs text-bone/78">
-          {a.host} · {a.dateLabel}
-        </span>
-      </span>
-      {a.prize ? <span className="shrink-0 font-mono text-xs text-brass">{formatINR(a.prize)}</span> : null}
+    <li className="border-b border-white/8">
+      <details className="group">
+        <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto_auto] items-center gap-x-3 gap-y-1.5 py-3 [&::-webkit-details-marker]:hidden sm:grid-cols-[7rem_1fr_auto_auto]">
+          <span
+            className={cn(
+              'col-span-3 justify-self-start rounded-full px-2.5 py-0.5 text-center font-mono text-[0.66rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase sm:col-span-1 sm:w-full sm:px-2 sm:text-[0.58rem]',
+              badge(a),
+            )}
+          >
+            {a.position}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[0.95rem] leading-snug font-medium text-bone">{a.event}</span>
+            <span className="mt-0.5 block text-xs leading-snug text-bone/78">
+              {a.host} · {a.dateLabel}
+            </span>
+          </span>
+          {a.prize ? <span className="font-mono text-xs text-brass">{formatINR(a.prize)}</span> : <span />}
+          <Plus
+            aria-hidden
+            className="size-4 text-bone/78 transition-transform duration-300 group-open:rotate-45 group-hover:text-bone"
+          />
+        </summary>
+        <p className="pb-4 text-sm leading-relaxed text-bone/85 sm:pl-[8.5rem] sm:pr-8">{a.detail}</p>
+      </details>
     </li>
   )
 }
@@ -279,7 +291,7 @@ export function Achievements() {
         </ul>
         <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-bone/78">
           Results as published by Team Bit Flare. Photos from the events.
-          <a href={links.bitflareWins} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-bone/90 underline-offset-4 hover:text-brass hover:underline">
+          <a href={links.bitflareWins} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-bone/90 underline-offset-4 hover:text-brass hover:underline">
             See the team’s record <ArrowUpRight className="size-3.5" aria-hidden />
           </a>
         </p>

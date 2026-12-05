@@ -107,6 +107,7 @@ export function Hero() {
         <SceneSlot
           className="absolute inset-0"
           enabled={webgl && coreOn}
+          keepAlive={tier === 'high'}
           mountMargin="0px"
           fallback={<StaticCore interactive={!webgl} className="lg:[&>svg]:translate-x-[16%]" />}
           render={(active) => <EngineeringCore active={active} tier={tier} reduced={reduced} eventSource={section} />}
@@ -137,7 +138,7 @@ export function Hero() {
         >
           <div data-hero-wrap className="container-x flex h-full flex-col justify-end pb-28 pt-24 sm:pb-32 lg:justify-center lg:pb-32">
             <div data-hero-copy className="max-w-[48rem]">
-              <p data-hero-in className="eyebrow mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-bone/85 opacity-0">
+              <p data-hero-in data-hero-eyebrow className="eyebrow mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-bone/85 opacity-0">
                 <span className="flex items-center gap-2 text-brass">
                   <span className="relative inline-flex size-2">
                     <span className="ping-soft absolute inset-0 rounded-full bg-brass" />
@@ -148,7 +149,7 @@ export function Hero() {
                 <span>{profile.locationShort}</span>
                 <LocalTime timeZone={profile.timeZone} className="hidden sm:inline" />
               </p>
-              <div className="relative">
+              <div data-hero-name className="relative">
                 <h1 id="hero-title" aria-label={profile.name} className="text-bone uppercase">
                   <span data-hero-in className="display-xl hero-name block opacity-0">
                     {profile.firstName}
@@ -187,8 +188,8 @@ export function Hero() {
                 <span className="text-bone">Team Bit Flare</span>: {achievementStats.firsts} first places and{' '}
                 {achievementStats.national} national titles in 2026.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-9">
-              <div data-hero-in className="pointer-events-auto flex flex-wrap gap-3 opacity-0">
+              <div data-hero-actions className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-9">
+              <div data-hero-in data-hero-buttons className="pointer-events-auto flex flex-wrap gap-3 opacity-0">
                 <Magnetic>
                   <Button
                     size="lg"
@@ -265,7 +266,7 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-            <p data-hero-in className="flex items-center gap-2 font-mono text-[0.66rem] tracking-[0.16em] text-bone/78 uppercase opacity-0">
+            <p data-hero-in data-hero-scroll className="flex items-center gap-2 font-mono text-[0.66rem] tracking-[0.16em] text-bone/78 uppercase opacity-0">
               <span className="relative inline-flex h-6 w-3.5 justify-center rounded-full border border-bone/25 pt-1">
                 <span className="h-1.5 w-0.5 animate-bounce rounded-full bg-brass" />
               </span>

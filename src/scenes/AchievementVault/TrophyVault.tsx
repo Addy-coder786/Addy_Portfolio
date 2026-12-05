@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Float, Lightformer } from '@react-three/drei'
 import { AdditiveBlending, Color, LatheGeometry, Vector2, type Group } from 'three'
+import { useAdaptiveDpr } from '../shared/quality'
 
 /** Trophy cup profile, revolved with a lathe. */
 function useTrophyGeometry() {
@@ -93,15 +94,17 @@ export default function TrophyVault({
   metals: ('gold' | 'silver')[]
 }) {
   const spacing = 3.1
+  const [dpr, monitor] = useAdaptiveDpr('high')
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.6]}
+      dpr={dpr}
       camera={{ position: [0, 1.25, 8.2], fov: 34 }}
       gl={{ antialias: true, alpha: true }}
       aria-hidden
       onCreated={({ camera }) => camera.lookAt(0, 0.75, 0)}
     >
+      {monitor}
       <ambientLight intensity={0.5} />
       <directionalLight position={[0, 3, 8]} intensity={1.2} color="#F4F7FF" />
       {metals.map((_, i) => (

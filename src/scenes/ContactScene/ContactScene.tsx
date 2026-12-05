@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial } from 'three'
 import { Particles } from '../shared/Particles'
+import { useAdaptiveDpr } from '../shared/quality'
 
 function Terminal({ frozen }: { frozen: boolean }) {
   const rings = useRef<Group>(null)
@@ -57,8 +58,10 @@ function Terminal({ frozen }: { frozen: boolean }) {
 
 /** Communication terminal: a signal core inside counter-rotating rings. Lazy-loaded. */
 export default function ContactScene({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const [dpr, monitor] = useAdaptiveDpr('high')
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.5]} camera={{ position: [0, 0, 8], fov: 42 }} gl={{ alpha: true, antialias: true }} aria-hidden>
+    <Canvas frameloop={active ? 'always' : 'never'} dpr={dpr} camera={{ position: [0, 0, 8], fov: 42 }} gl={{ alpha: true, antialias: true }} aria-hidden>
+      {monitor}
       <group position={[0, -1.1, 0]} scale={1.25}>
         <Terminal frozen={reduced} />
       </group>

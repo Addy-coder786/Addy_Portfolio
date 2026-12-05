@@ -46,7 +46,8 @@ export function Contact() {
     >
       <SceneSlot
         className="pointer-events-none absolute inset-0 opacity-60"
-        enabled={tier !== 'low'}
+        // A faint backdrop behind the copy: on phones and tablets the static ring does the job without a third WebGL context.
+        enabled={tier === 'high'}
         fallback={
           <div aria-hidden className="absolute inset-0 grid place-items-center">
             <div className="size-[34rem] rounded-full border border-brass/20" />
@@ -86,7 +87,7 @@ export function Contact() {
               <a
                 href={links.email}
                 data-cursor="Write"
-                className="font-display group relative inline-block text-[clamp(1.4rem,5.6vw,5.5rem)] leading-[1.05] font-bold tracking-[-0.02em] text-bone"
+                className="font-display group relative inline-block py-2 text-[clamp(1.4rem,5.6vw,5.5rem)] leading-[1.05] font-bold tracking-[-0.02em] text-bone"
               >
                 {profile.email.split('@')[0]}
                 <wbr />@{profile.email.split('@')[1]}

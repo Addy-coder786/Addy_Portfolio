@@ -256,6 +256,15 @@ li::marker {
     grid-template-columns: 1fr;
     gap: 0;
   }
+  /* On a phone the page is read, not printed: scale the A4 type up (print rules below are untouched). */
+  .r-page {
+    zoom: 1.14;
+  }
+  .r-contact a,
+  .r-links a {
+    display: inline-block;
+    padding-block: 9px;
+  }
 }
 
 /* ------------------------------------------------------------------ print */

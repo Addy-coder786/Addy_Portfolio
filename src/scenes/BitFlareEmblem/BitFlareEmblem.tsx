@@ -3,6 +3,8 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Float, Lightformer, RoundedBox } from '@react-three/drei'
 import { ExtrudeGeometry, Shape, type Group } from 'three'
 import { Particles } from '../shared/Particles'
+import type { Tier } from '../../hooks/useDeviceTier'
+import { useAdaptiveDpr } from '../shared/quality'
 
 /** Extruded lightning bolt, centred. */
 function useBolt() {
@@ -75,9 +77,11 @@ function Emblem({ frozen }: { frozen: boolean }) {
 }
 
 /** Team Bit Flare emblem: a lightning core inside a chip, wrapped in orbit rings. Lazy-loaded. */
-export default function BitFlareEmblem({ active, reduced }: { active: boolean; reduced: boolean }) {
+export default function BitFlareEmblem({ active, reduced, tier }: { active: boolean; reduced: boolean; tier: Tier }) {
+  const [dpr, monitor] = useAdaptiveDpr(tier)
   return (
-    <Canvas frameloop={active ? 'always' : 'never'} dpr={[1, 1.6]} camera={{ position: [0, 0, 7.2], fov: 40 }} gl={{ alpha: true, antialias: true }} aria-hidden>
+    <Canvas frameloop={active ? 'always' : 'never'} dpr={dpr} camera={{ position: [0, 0, 7.2], fov: 40 }} gl={{ alpha: true, antialias: true }} aria-hidden>
+      {monitor}
       <ambientLight intensity={0.4} />
       <pointLight position={[2, 3, 4]} intensity={30} color="#F4F7FF" />
       <Environment resolution={64} frames={1}>
@@ -86,7 +90,7 @@ export default function BitFlareEmblem({ active, reduced }: { active: boolean; r
       </Environment>
       <Emblem frozen={reduced} />
       <group position={[0, -2.5, 0]}>
-        <Particles count={160} spread={[9, 4]} height={5} size={1.6} opacity={0.6} frozen={reduced} />
+        <Particles count={tier === 'high' ? 160 : 70} spread={[9, 4]} height={5} size={1.6} opacity={0.6} frozen={reduced} />
       </group>
     </Canvas>
   )

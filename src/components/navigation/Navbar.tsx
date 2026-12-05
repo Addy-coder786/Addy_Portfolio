@@ -20,6 +20,7 @@ export function Navbar() {
   const explore = useSceneStore((s) => s.explore)
   const menuButton = useRef<HTMLButtonElement>(null)
   const firstLink = useRef<HTMLAnchorElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let raf = 0
@@ -58,9 +59,27 @@ export function Navbar() {
     stopScroll()
     document.documentElement.style.overflow = 'hidden'
     firstLink.current?.focus()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    // The page behind the menu is inert: no focus, no taps, hidden from screen readers.
+    const behind = [document.getElementById('main'), document.querySelector('footer')].filter((el): el is HTMLElement => !!el)
+    behind.forEach((el) => el.setAttribute('inert', ''))
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return setOpen(false)
+      if (e.key !== 'Tab') return
+      // Keep Tab inside the menu and its close button.
+      const items = [trigger, ...(menu.current?.querySelectorAll<HTMLElement>('a[href]') ?? [])].filter((el): el is HTMLElement => !!el)
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => {
+      behind.forEach((el) => el.removeAttribute('inert'))
       window.removeEventListener('keydown', onKey)
       document.documentElement.style.overflow = ''
       startScroll()
@@ -88,7 +107,7 @@ export function Navbar() {
       </a>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]',
+          'fixed inset-x-0 top-0 z-50 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)] transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]',
           hidden ? 'pointer-events-none -translate-y-6 opacity-0' : 'opacity-100',
         )}
       >
@@ -101,7 +120,7 @@ export function Navbar() {
               : 'border-void/10 bg-bone/85 text-void shadow-[0_8px_30px_-12px_rgba(10,20,45,0.3)]',
           )}
         >
-          <a href="#home" onClick={go('home')} aria-label={`${profile.name}, back to top`} className="rounded-full">
+          <a href="#home" onClick={go('home')} aria-label={`${profile.name}, back to top`} className="flex h-11 items-center rounded-full">
             <Logo />
           </a>
 
@@ -115,7 +134,7 @@ export function Navbar() {
                     onClick={go(item.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'relative z-10 block rounded-full px-3.5 py-2 font-mono text-[0.68rem] tracking-[0.14em] uppercase transition-colors duration-300',
+                      'relative z-10 block rounded-full px-3.5 py-2 pointer-coarse:py-3.5 font-mono text-[0.68rem] tracking-[0.14em] uppercase transition-colors duration-300',
                       isActive
                         ? dark
                           ? 'text-bone'
@@ -175,6 +194,7 @@ export function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
+            ref={menu}
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
@@ -182,7 +202,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col bg-void/97 px-6 pb-10 pt-28 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-void/97 pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(6rem+env(safe-area-inset-top))] backdrop-blur-xl lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {navItems.map((item, i) => (
@@ -197,7 +217,7 @@ export function Navbar() {
                     href={`#${item.id}`}
                     onClick={go(item.id)}
                     className={cn(
-                      'font-display flex items-baseline gap-4 py-1.5 text-[2.6rem] leading-none font-bold tracking-[-0.02em]',
+                      'font-display flex min-h-12 items-baseline gap-4 py-1.5 text-[clamp(1.75rem,min(10vw,7.5svh),2.6rem)] leading-none font-bold tracking-[-0.02em]',
                       active === item.id ? 'text-brass' : 'text-bone/85',
                     )}
                   >
@@ -209,7 +229,7 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-wrap gap-x-6 gap-y-4 font-mono text-xs tracking-[0.14em] text-bone/85 uppercase">
+            <div className="mt-auto flex flex-wrap gap-x-2 pt-8 font-mono text-xs tracking-[0.14em] text-bone/85 uppercase [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center [&>a]:px-2 [&>a:first-child]:-ml-2">
               <a href={links.resumePage} className="hover:text-brass">Résumé</a>
               <a href={links.email} className="hover:text-brass">Email</a>
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-brass">LinkedIn</a>

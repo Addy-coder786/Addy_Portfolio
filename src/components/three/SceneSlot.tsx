@@ -45,20 +45,34 @@ export function SceneSlot({
   render,
   className,
   mountMargin = '900px',
+  keepAlive = true,
 }: {
   enabled: boolean
   fallback: ReactNode
   render: (active: boolean) => ReactNode
   className?: string
   mountMargin?: string
+  /** false: unmount the scene (freeing its WebGL context and GPU memory) once it is far off screen. */
+  keepAlive?: boolean
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const near = useInView(ref, { rootMargin: mountMargin, once: true })
   const visible = useInView(ref, { rootMargin: '80px' })
+  const inRange = useInView(ref, { rootMargin: '1500px 0px' })
   const [ready, setReady] = useState(false)
   const [fallbackGone, setFallbackGone] = useState(false)
   const markReady = useRef(() => setReady(true)).current
-  const mounted = enabled && near
+  const mounted = enabled && near && (keepAlive || inRange)
+
+  // When the scene is released, show the fallback again so it can cross-fade back in later.
+  const [wasMounted, setWasMounted] = useState(mounted)
+  if (mounted !== wasMounted) {
+    setWasMounted(mounted)
+    if (!mounted) {
+      setReady(false)
+      setFallbackGone(false)
+    }
+  }
 
   // Drop the fallback once the fade has finished.
   useEffect(() => {

@@ -27,7 +27,7 @@ export function Projects() {
                 'SELECTED',
                 <span>
                   WORK<span className="text-steel">.</span>{' '}
-                  <span className="align-top font-mono text-[0.18em] font-medium tracking-normal text-steel">({projects.length})</span>
+                  <span className="align-top font-mono text-[max(0.18em,0.75rem)] font-medium tracking-normal text-steel">({projects.length})</span>
                 </span>,
               ]}
             />

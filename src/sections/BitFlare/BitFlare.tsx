@@ -127,8 +127,9 @@ export function BitFlare() {
               <SceneSlot
                 className="relative mx-auto aspect-square w-full max-w-[32rem]"
                 enabled={tier !== 'low'}
+                keepAlive={tier === 'high'}
                 fallback={<EmblemFallback />}
-                render={(active) => <BitFlareEmblem active={active} reduced={reduced} />}
+                render={(active) => <BitFlareEmblem active={active} reduced={reduced} tier={tier} />}
               />
               <dl className="relative grid grid-cols-3 border-t border-white/10 text-bone">
                 {[
@@ -235,7 +236,7 @@ export function BitFlare() {
                 key={p.id}
                 type="button"
                 onClick={() => openProject(p.id)}
-                className="rounded-full border border-void/25 px-3 py-1 font-semibold text-void transition-colors hover:bg-void hover:text-bone"
+                className="inline-flex min-h-8 items-center rounded-full border border-void/25 px-3 py-1 font-semibold text-void transition-colors hover:bg-void hover:text-bone pointer-coarse:min-h-11 pointer-coarse:px-4"
               >
                 {p.name}
               </button>

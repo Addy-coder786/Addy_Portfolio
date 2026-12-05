@@ -12,7 +12,7 @@ export function ModuleLabels() {
     if (sceneStore.get().hoveredModule === i) sceneStore.set({ hoveredModule: null })
   }
   return (
-    <nav aria-label="Engineering core modules" className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
+    <nav data-hero-modules aria-label="Engineering core modules" className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
       {heroModules.map((m, i) => (
         <div
           key={m.id}
@@ -31,7 +31,7 @@ export function ModuleLabels() {
             onBlur={() => leave(i)}
             style={hovered === i ? { borderColor: toneVar(m.color), background: alpha(toneVar(m.color), 0.15) } : undefined}
             className={cn(
-              'flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.14em] uppercase backdrop-blur-md transition-colors duration-300',
+              'flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1.5 pointer-coarse:px-4 pointer-coarse:py-3 font-mono text-[0.62rem] pointer-coarse:text-[0.7rem] tracking-[0.14em] uppercase backdrop-blur-md transition-colors duration-300',
               hovered === i ? 'text-bone' : 'border-white/15 bg-void/60 text-bone/90 hover:text-bone',
             )}
           >

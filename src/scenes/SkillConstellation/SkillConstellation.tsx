@@ -4,6 +4,7 @@ import { Environment, Lightformer, Line } from '@react-three/drei'
 import { Vector3, type Group, type Mesh } from 'three'
 import { skillClusters } from '../../data/skills'
 import { clusterLabelEls, sceneStore, useSceneStore } from '../shared/store'
+import { useAdaptiveDpr } from '../shared/quality'
 
 const screen = new Vector3()
 
@@ -127,15 +128,17 @@ function Rig({ frozen }: { frozen: boolean }) {
 
 /** Technology constellation: a central core with five orbiting skill clusters. Lazy-loaded. */
 export default function SkillConstellation({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const [dpr, monitor] = useAdaptiveDpr('high')
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.75]}
+      dpr={dpr}
       camera={{ position: [0, 1.4, 7.8], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
       onCreated={({ camera }) => camera.lookAt(0, -0.15, 0)}
       aria-hidden
     >
+      {monitor}
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 6, 5]} intensity={1.6} />
       <Environment resolution={64} frames={1}>
