@@ -191,11 +191,9 @@ export function About() {
               <p className="flex items-center gap-2 text-sm text-bone/85">
                 <MapPin className="size-4 text-brass" aria-hidden /> {profile.location}
               </p>
-              {profile.resumeUrl && (
-                <Button href={profile.resumeUrl} variant="primary" icon={<Download className="size-4" aria-hidden />}>
-                  Download resume
-                </Button>
-              )}
+              <Button href={profile.resumeUrl} download variant="primary" icon={<Download className="size-4" aria-hidden />}>
+                Download resume
+              </Button>
             </Reveal>
           </div>
         </div>

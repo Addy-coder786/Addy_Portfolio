@@ -49,7 +49,7 @@ export function Footer() {
             ))}
           </ul>
           <ul className="space-y-0.5">
-            <li><a href={links.resumePage} className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Résumé</a></li>
+            <li><a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a></li>
             <li><a href={links.email} className="inline-flex min-h-10 items-center transition-colors hover:text-brass">Email</a></li>
             <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">LinkedIn</a></li>
             <li><a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center transition-colors hover:text-brass">GitHub</a></li>

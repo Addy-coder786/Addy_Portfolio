@@ -224,7 +224,7 @@ export function Hero() {
                 {[
                   { href: links.github, label: 'GitHub', icon: <GitHubIcon size={15} />, external: true },
                   { href: links.linkedin, label: 'LinkedIn', icon: <LinkedInIcon size={15} />, external: true },
-                  { href: links.resumePage, label: 'Résumé', icon: <FileText className="size-[15px]" aria-hidden />, external: false },
+                  { href: profile.resumeUrl, label: 'Resume', icon: <FileText className="size-[15px]" aria-hidden />, external: true },
                 ].map((l) => (
                   <li key={l.label} className="first:-ml-3">
                     <a

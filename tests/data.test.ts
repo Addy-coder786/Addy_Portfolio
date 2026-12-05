@@ -35,8 +35,14 @@ describe('local files', () => {
     expect(existsSync(new URL('.' + path, PUBLIC))).toBe(true)
   })
 
+  it('the resume is the PDF, and the old /resume address redirects to it', () => {
+    expect(portfolio.profile.resumeUrl).toMatch(/^\/[\w-]+\.pdf$/)
+    const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8')
+    expect(redirects).toContain(`/resume ${portfolio.profile.resumeUrl} 301`)
+  })
+
   it('every page linked from the data exists', () => {
-    const pages = [portfolio.links.resumePage, portfolio.links.privacyPage]
+    const pages = [portfolio.links.privacyPage]
     for (const p of pages) expect(existsSync(new URL(`..${p}.html`, import.meta.url)), p).toBe(true)
   })
 })
@@ -134,7 +140,7 @@ describe('skills', () => {
 describe('pages', () => {
   const read = (f: string) => readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 
-  it.each(['index.html', 'resume.html', 'privacy.html', 'public/404.html'])('%s has a title, lang and viewport, and no third-party scripts or fonts', (f) => {
+  it.each(['index.html', 'privacy.html', 'public/404.html'])('%s has a title, lang and viewport, and no third-party scripts or fonts', (f) => {
     const html = read(f)
     expect(html).toMatch(/<html lang="en">/)
     expect(html).toMatch(/<title>[^<]{10,}<\/title>/)

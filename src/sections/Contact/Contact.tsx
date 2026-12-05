@@ -135,23 +135,21 @@ export function Contact() {
               </a>
             </li>
           ))}
-          {profile.resumeUrl && (
-            <li>
-              <a
-                href={profile.resumeUrl}
-                download
-                className="group relative flex items-center gap-5 overflow-hidden border-b border-white/10 py-6 sm:py-7"
-              >
-                <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-brass transition-transform duration-500 group-hover:scale-y-100" />
-                <span className="relative grid size-12 place-items-center rounded-full border border-white/15 group-hover:text-void">
-                  <Download className="size-5" aria-hidden />
-                </span>
-                <span className="font-display relative flex-1 text-[clamp(1.6rem,3.6vw,3.2rem)] leading-none font-bold tracking-[-0.035em] group-hover:text-void">
-                  Resume
-                </span>
-              </a>
-            </li>
-          )}
+          <li>
+            <a
+              href={profile.resumeUrl}
+              download
+              className="group relative flex items-center gap-5 overflow-hidden border-b border-white/10 py-6 sm:py-7"
+            >
+              <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-brass transition-transform duration-500 group-hover:scale-y-100" />
+              <span className="relative grid size-12 place-items-center rounded-full border border-white/15 group-hover:text-void">
+                <Download className="size-5" aria-hidden />
+              </span>
+              <span className="font-display relative flex-1 text-[clamp(1.6rem,3.6vw,3.2rem)] leading-none font-bold tracking-[-0.035em] group-hover:text-void">
+                Resume
+              </span>
+            </a>
+          </li>
         </Reveal>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.68rem] tracking-[0.14em] text-bone/78 uppercase">

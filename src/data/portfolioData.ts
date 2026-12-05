@@ -11,7 +11,7 @@ export const profile = {
   firstName: 'Adnan',
   lastName: 'Shaikh',
   role: 'Computer Engineering Student',
-  /** One line for recruiters, shown in the hero and on the résumé page. */
+  /** One line for recruiters, shown in the hero. */
   availability: 'Open to software engineering internships',
   location: 'Pune, Maharashtra, India',
   locationShort: 'Pune, IN',
@@ -21,10 +21,10 @@ export const profile = {
   photo: '/assets/team/adnan-shaikh.webp',
   email: 'adnan2005t@gmail.com',
   /**
-   * Set to a file in /public (e.g. '/Adnan_Shaikh_Resume.pdf') to show
-   * every "Download resume" button. Left null until a PDF is added.
+   * The resume: a PDF in /public. Every Resume link and download button points here.
+   * To update it, replace the file and keep the name. /resume redirects here (public/_redirects).
    */
-  resumeUrl: '/Adnan_Shaikh_Resume.pdf' as string | null,
+  resumeUrl: '/Adnan_Shaikh_Resume.pdf',
 }
 
 export const links = {
@@ -33,8 +33,6 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/shaikh-adnan-143978315',
   bitflare: 'https://bitflareclub.pages.dev',
   bitflareWins: 'https://bitflareclub.pages.dev/hackathons',
-  /** Printable one-page résumé built from this data (resume.html, served as /resume). */
-  resumePage: '/resume',
   privacyPage: '/privacy',
 }
 

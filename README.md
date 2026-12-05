@@ -59,9 +59,9 @@ All content lives in `src/data/`; components only read from it.
 | `skills.ts` | Skill clusters and the evidence for each skill |
 | `bitflare.ts` | Team Bitflare identity, team and the projects featured in its section |
 
-Links and the resume button only render when a value is set.
+Links only render when a value is set.
 
-**Resume:** put the PDF in `public/` (e.g. `public/Adnan_Shaikh_Resume.pdf`) and set `profile.resumeUrl` to `'/Adnan_Shaikh_Resume.pdf'`.
+**Resume:** the site's only resume is `public/Adnan_Shaikh_Resume.pdf`. To update it, replace the file and keep the name: every Resume link and download button points to `profile.resumeUrl`, and `public/_redirects` sends the old `/resume` address to it.
 
 
 ## Structure
@@ -72,7 +72,6 @@ src/
   scenes/       WebGL scenes: EngineeringCore, SkillConstellation, AchievementVault, BitFlareEmblem, ContactScene
   sections/     Hero, About, Experience, Skills, Projects, Achievements, BitFlare, Contact
   data/         editable content (above)
-  resume/       the printable one-page résumé (resume.html), built from the same data
   hooks/ lib/ utils/ styles/
 build/          Vite plugin that writes _headers, sitemap.xml and canonical links
 tests/          content checks (Vitest)

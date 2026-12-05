@@ -16,7 +16,6 @@ export default defineConfig({
       // Two pages: the portfolio and a printable one-page résumé built from the same data.
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        resume: fileURLToPath(new URL('./resume.html', import.meta.url)),
         privacy: fileURLToPath(new URL('./privacy.html', import.meta.url)),
       },
     },

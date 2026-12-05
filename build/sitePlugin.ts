@@ -16,8 +16,8 @@ import type { Plugin } from 'vite'
  *   beacon on every page, the CSP entries it needs, and a matching line on privacy.html.
  *   Without it the site has no analytics and the privacy page says so.
  */
-/** Public addresses: hosts serve resume.html at /resume (Cloudflare redirects the .html form there). */
-const PAGES = ['/', '/resume', '/privacy']
+/** Public HTML pages (Cloudflare serves privacy.html at /privacy). The résumé is a PDF, not a page. */
+const PAGES = ['/', '/privacy']
 const BEACON_SRC = 'https://static.cloudflareinsights.com'
 const BEACON_API = 'https://cloudflareinsights.com'
 
@@ -72,7 +72,7 @@ export function sitePlugin(): Plugin {
 
       // Hash every inline, executable script in the generated pages.
       const hashes = new Set<string>()
-      for (const page of ['index.html', 'resume.html', 'privacy.html', '404.html']) {
+      for (const page of ['index.html', 'privacy.html', '404.html']) {
         for (const m of read(page).matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) {
           // Browsers hash the script text after HTML parsing, which turns CRLF into LF.
           const text = m[1].replace(/\r\n?/g, '\n')

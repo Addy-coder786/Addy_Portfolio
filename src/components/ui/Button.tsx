@@ -13,6 +13,8 @@ interface ButtonProps {
   /** Show the default arrow when no icon is given. */
   arrow?: boolean
   external?: boolean
+  /** Link only: download the target (e.g. a PDF) instead of opening it. */
+  download?: boolean
   className?: string
   ariaLabel?: string
   size?: 'md' | 'lg'
@@ -36,6 +38,7 @@ export function Button({
   icon,
   arrow = true,
   external,
+  download,
   className,
   ariaLabel,
   size = 'md',
@@ -66,6 +69,7 @@ export function Button({
         onClick={onClick}
         className={classes}
         aria-label={ariaLabel}
+        download={download || undefined}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {content}

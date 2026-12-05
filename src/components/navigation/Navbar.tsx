@@ -163,14 +163,16 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <ThemeToggle className={dark ? 'bg-white/10 text-bone hover:bg-white/15' : 'bg-void/[0.08] text-void hover:bg-void/[0.14]'} />
             <a
-              href={links.resumePage}
+              href={profile.resumeUrl}
+              target="_blank" rel="noopener noreferrer"
               className={cn(
                 'hidden h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors sm:inline-flex',
                 dark ? 'bg-brass text-void hover:bg-bone' : 'bg-void text-bone hover:bg-graphite',
               )}
             >
               <FileText className="size-4" aria-hidden />
-              Résumé
+              Resume
+              <span className="sr-only">(PDF, opens in a new tab)</span>
             </a>
             <button
               ref={menuButton}
@@ -230,7 +232,7 @@ export function Navbar() {
               ))}
             </ul>
             <div className="mt-auto flex flex-wrap gap-x-2 pt-8 font-mono text-xs tracking-[0.14em] text-bone/85 uppercase [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center [&>a]:px-2 [&>a:first-child]:-ml-2">
-              <a href={links.resumePage} className="hover:text-brass">Résumé</a>
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brass">Resume<span className="sr-only"> (PDF, opens in a new tab)</span></a>
               <a href={links.email} className="hover:text-brass">Email</a>
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-brass">LinkedIn</a>
               <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-brass">GitHub</a>
