@@ -1,0 +1,499 @@
+@import './fonts.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens: the blueprint cutting mat.                           */
+/* Dark mode is the blue mat itself; light mode is white paper ruled   */
+/* in blue. Accents come in two sets so they stay readable on either:  */
+/*                  on blue mat        on paper                         */
+/*   brass  (main)  yellow  #FFE600    cobalt  #1F5BEB                  */
+/*   copper (hw)    peach   #FFBE8A    red     #BF2A20                  */
+/*   steel  (sw)    sky     #A8E6FF    mat     #24509C                  */
+/*   lilac  (AI)    lilac   #E9C7FF    violet  #6B3FD6                  */
+/*   sage   (web)   mint    #B6F0A0    green   #1F7A4A                  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-void: #24509C;
+  --color-carbon: #1F4790;
+  --color-graphite: #1A3E80;
+  --color-bone: #F7F6F2;
+  --color-fog: #D6E1F3;
+
+  --color-brass: #FFE600;
+  --color-steel: #A8E6FF;
+  --color-lilac: #E9C7FF;
+  --color-copper: #FFBE8A;
+  --color-sage: #B6F0A0;
+  --color-electric: #A8E6FF;
+  --color-electric-soft: #FFF59A;
+  --color-violet: #E9C7FF;
+
+  /* Legacy names kept so older components and scenes keep working. */
+  --color-midnight: #24509C;
+  --color-navy: #1F4790;
+  --color-navy-2: #1A3E80;
+  --color-ice: #F7F6F2;
+  --color-paper: #ffffff;
+  --color-slate: #D6E1F3;
+  --color-ink: #0E1A33;
+  --color-line: rgb(247 246 242 / 0.14);
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Light mode: white paper, navy ink, paper accents. Every utility     */
+/* reads these vars, so swapping them re-themes the page. "white"      */
+/* becomes ink so the white/10 hairlines turn into dark hairlines.     */
+/* ------------------------------------------------------------------ */
+html[data-mode='light'] {
+  color-scheme: light;
+  --color-void: #F7F6F2;
+  --color-carbon: #ECEDEF;
+  --color-graphite: #DFE3EA;
+  --color-bone: #0E1A33;
+  --color-fog: #3D4862;
+  --color-white: #0E1A33;
+  --color-brass: #1F5BEB;
+  --color-steel: #24509C;
+  --color-lilac: #6B3FD6;
+  --color-copper: #BF2A20;
+  --color-sage: #1F7A4A;
+  --color-electric: #24509C;
+  --color-electric-soft: #1F5BEB;
+  --color-violet: #6B3FD6;
+  --color-midnight: #F7F6F2;
+  --color-navy: #ECEDEF;
+  --color-navy-2: #DFE3EA;
+  --color-ice: #0E1A33;
+  --color-slate: #3D4862;
+  --color-line: rgb(14 26 51 / 0.1);
+  --signal: linear-gradient(100deg, #24509C 0%, #1F5BEB 45%, #3B74FF 70%, #1F5BEB 100%);
+}
+html[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+/* Accents for whatever surface an element sits on.
+   .tone-invert marks a section painted in the opposite colour (bone): paper in dark mode,
+   navy in light mode. Mat / paper panels inside it switch back. */
+html[data-mode='dark'] .tone-invert,
+html[data-mode='light'] .tone-invert :is(.bg-void, .bg-carbon) {
+  --color-brass: #1F5BEB;
+  --color-steel: #24509C;
+  --color-lilac: #6B3FD6;
+  --color-copper: #BF2A20;
+  --color-sage: #1F7A4A;
+  --color-electric: #24509C;
+  --color-electric-soft: #1F5BEB;
+  --color-violet: #6B3FD6;
+  --signal: linear-gradient(100deg, #24509C 0%, #1F5BEB 45%, #3B74FF 70%, #1F5BEB 100%);
+}
+html[data-mode='light'] .tone-invert,
+html[data-mode='dark'] .tone-invert :is(.bg-void, .bg-carbon) {
+  --color-brass: #FFE600;
+  --color-steel: #A8E6FF;
+  --color-lilac: #E9C7FF;
+  --color-copper: #FFBE8A;
+  --color-sage: #B6F0A0;
+  --color-electric: #A8E6FF;
+  --color-electric-soft: #FFF59A;
+  --color-violet: #E9C7FF;
+  --signal: initial;
+}
+
+/* A panel that stays on the blue mat in light mode (3D instrument stages). */
+html[data-mode='light'] .stage-dark {
+  color-scheme: dark;
+  --color-void: #24509C;
+  --color-carbon: #1F4790;
+  --color-graphite: #1A3E80;
+  --color-bone: #F7F6F2;
+  --color-fog: #D6E1F3;
+  --color-white: #fff;
+  --color-brass: #FFE600;
+  --color-steel: #A8E6FF;
+  --color-lilac: #E9C7FF;
+  --color-copper: #FFBE8A;
+  --color-sage: #B6F0A0;
+  --color-electric: #A8E6FF;
+  --color-electric-soft: #FFF59A;
+  --color-violet: #E9C7FF;
+  --color-midnight: #24509C;
+  --color-line: rgb(247 246 242 / 0.14);
+  --signal: initial;
+  color: var(--color-bone);
+}
+
+/* The cutting mat: a fine 24px grid with a heavier rule every 120px, drawn in the
+   surface's own text colour so it works on blue, paper and navy alike. */
+section.bg-void,
+section.bg-carbon,
+section.bg-bone,
+footer.bg-carbon,
+.stage-dark {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 4%, transparent) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Desk props (components/props/Props.tsx)                             */
+/* ------------------------------------------------------------------ */
+/* A sheet of paper. It carries its own ink so anything on it is      */
+/* readable in both modes, whatever surface it is pinned to.          */
+html[data-mode] .paper {
+  --color-void: #FBFAF6;
+  --color-carbon: #F1F1EE;
+  --color-graphite: #E6E8EC;
+  --color-bone: #0E1A33;
+  --color-fog: #3D4862;
+  --color-white: #0E1A33;
+  --color-brass: #1F5BEB;
+  --color-steel: #24509C;
+  --color-lilac: #6B3FD6;
+  --color-copper: #BF2A20;
+  --color-sage: #1F7A4A;
+  --color-electric-soft: #1F5BEB;
+  --color-line: rgb(14 26 51 / 0.1);
+  --signal: linear-gradient(100deg, #24509C 0%, #1F5BEB 45%, #3B74FF 70%, #1F5BEB 100%);
+  color: #0E1A33;
+  background-color: #FBFAF6;
+  background-image: linear-gradient(168deg, #ffffff 0%, #F5F3EC 100%);
+  box-shadow:
+    0 1px 2px rgb(10 20 45 / 0.14),
+    0 26px 44px -20px rgb(10 20 45 / 0.6);
+}
+/* Highlighter block behind a heading line (YOUR BRAND / DESERVES). */
+.hl {
+  display: inline-block;
+  padding: 0.05em 0.16em 0.01em;
+  box-shadow: 0 20px 34px -18px rgb(10 20 45 / 0.65);
+}
+/* Die-cut sticker. */
+.sticker {
+  background: var(--sticker-bg, #fff);
+  color: var(--sticker-fg, #0E1A33);
+  border: 3px solid #fff;
+  border-radius: 14px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 1px rgb(10 20 45 / 0.06),
+    0 10px 20px -8px rgb(10 20 45 / 0.55);
+}
+/* Label-maker tape. */
+.label-tape {
+  background: #0E1A33;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.75rem;
+  outline: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 8px 16px -8px rgb(10 20 45 / 0.7);
+}
+/* Masking tape with torn ends. */
+.tape {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 65%),
+    rgb(236 230 205 / 0.84);
+  clip-path: polygon(0 6%, 3% 0, 50% 3%, 97% 0, 100% 8%, 97.5% 30%, 100% 52%, 97% 74%, 100% 96%, 96% 100%, 50% 97%, 3% 100%, 0 94%, 2.5% 72%, 0 50%, 3% 28%);
+}
+
+/* Theme switch: the new page is revealed by a growing circle (see lib/colorMode.ts). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ------------------------------------------------------------------ */
+/* Type scale                                                          */
+/* ------------------------------------------------------------------ */
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+@utility display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 15.5vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 82, 'opsz' 96;
+}
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.1rem, 10vw, 10rem);
+  line-height: 0.86;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 85, 'opsz' 96;
+}
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 7vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  font-weight: 750;
+  font-variation-settings: 'wdth' 85, 'opsz' 96;
+}
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 88, 'opsz' 72;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: 650;
+  font-variation-settings: 'wdth' 92, 'opsz' 48;
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@utility lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.28rem);
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+/* Text filled with the four discipline colours, slowly drifting. */
+@utility text-signal {
+  background-image: var(--signal, linear-gradient(100deg, #FFF59A 0%, #FFE600 45%, #FFF27A 70%, #FFE600 100%));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: signal-drift 12s ease-in-out infinite alternate;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    background: var(--color-void);
+    transition: background-color 0.4s ease;
+    color: var(--color-bone);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-void);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    user-select: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Custom cursor: hide the native one only when ours is running. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces                                                            */
+/* ------------------------------------------------------------------ */
+.bg-grid-dark {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-white, #fff) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-white, #fff) 4%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.bg-dots-dark {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-white, #fff) 11%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-dots-ink {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-void) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.noise-mask {
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.fade-mask-x {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.hairline-dark {
+  border-color: color-mix(in srgb, var(--color-white, #fff) 9%, transparent);
+}
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Film grain over the whole page. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, 4%); }
+  100% { transform: translate(3%, -1%); }
+}
+
+/* Spotlight that follows the pointer (set --mx / --my from JS). */
+.spotlight {
+  --mx: 50%;
+  --my: 50%;
+  --spot: color-mix(in srgb, var(--color-white, #fff) 10%, transparent);
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), var(--spot), transparent 42%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 1;
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Static circuit fallback animation */
+@keyframes trace-flow {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.trace-pulse {
+  stroke-dasharray: 14 386;
+  animation: trace-flow 4.5s linear infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes signal-drift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.ping-soft {
+  animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hero name: sized by the smaller of width and height, so short laptop windows still fit the copy. */
+.hero-name {
+  font-size: clamp(3.1rem, min(10vw, 15svh), 10rem);
+}
+/* Very short windows: drop the hero stats (they repeat the Achievements section) rather than overlap the copy. */
+@media (max-height: 720px) {
+  [data-hero-stats] {
+    display: none !important;
+  }
+}
+/* Shorter still: drop the decorative "I build ___" line and tighten the gaps. */
+@media (max-height: 680px) {
+  [data-hero-role] {
+    display: none;
+  }
+  [data-hero-bio] {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-height: 680px) and (max-width: 1023px) {
+  [data-hero-wrap] {
+    padding-bottom: 4.75rem;
+  }
+}

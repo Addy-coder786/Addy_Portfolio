@@ -1,0 +1,15 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# Environment files: never commit secrets
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea

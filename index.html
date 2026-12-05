@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Adnan Shaikh — Full-stack & Applied ML Developer</title>
+    <meta
+      name="description"
+      content="Adnan Shaikh is a Computer Engineering student in Pune building full-stack and applied ML systems: FloodNet, MUDRA and QueueLess. Founder of Team Bit Flare and 2× national hackathon winner."
+    />
+    <meta name="author" content="Adnan Shaikh" />
+    <meta name="theme-color" content="#24509C" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Pick light or dark before first paint: stored choice, else the system setting. */
+      ;(function () {
+        var m = 'dark'
+        try {
+          var s = localStorage.getItem('color-mode')
+          m = s === 'light' || s === 'dark' ? s : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        } catch (e) {}
+        document.documentElement.dataset.mode = m
+        if (m === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F7F6F2')
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Adnan Shaikh" />
+    <meta property="og:title" content="Adnan Shaikh — Full-stack & Applied ML Developer" />
+    <meta
+      property="og:description"
+      content="Third-year Computer Engineering student in Pune building full-stack and applied ML systems: FloodNet, MUDRA and QueueLess. Founder of Team Bit Flare, 2× MIT national hackathon winner."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Adnan Shaikh — Full-stack & Applied ML Developer" />
+    <meta name="twitter:description" content="Full-stack and applied ML projects, experience and results from a Computer Engineering student in Pune." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Fonts are self-hosted (src/styles/fonts.css); preload the two the hero paints first. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/geist-latin.woff2" crossorigin />
+    <link rel="preload" as="image" href="/assets/team/adnan-shaikh.webp" fetchpriority="low" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Adnan Shaikh",
+        "jobTitle": "Computer Engineering Student",
+        "email": "mailto:adnan2005t@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Keystone School of Engineering, Pune" },
+        "sameAs": [
+          "https://github.com/Addy-coder786",
+          "https://www.linkedin.com/in/shaikh-adnan-143978315",
+          "https://bitflareclub.pages.dev"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="font-family: system-ui, sans-serif; padding: 2rem; color: #F5F7FC; background: #080B16; min-height: 100vh">
+        <h1>Adnan Shaikh — Full-stack &amp; Applied ML Developer</h1>
+        <p>Computer Engineering student, developer and founder of Team Bit Flare. This site needs JavaScript.</p>
+        <p>
+          <a style="color: #8fb0ff" href="mailto:adnan2005t@gmail.com">Email</a> ·
+          <a style="color: #8fb0ff" href="https://github.com/Addy-coder786">GitHub</a> ·
+          <a style="color: #8fb0ff" href="https://www.linkedin.com/in/shaikh-adnan-143978315">LinkedIn</a>
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+import type { SkillCluster } from './types'
+
+/**
+ * Only skills backed by the resume, public repos or listed projects.
+ * No proficiency percentages, by design.
+ */
+export const skillClusters: SkillCluster[] = [
+  {
+    id: 'programming',
+    name: 'Programming',
+    short: 'Languages',
+    color: '#A8E6FF',
+    summary: 'The languages behind the projects on this page.',
+    skills: [
+      { name: 'Python', evidence: 'FloodNet, MUDRA backend' },
+      { name: 'JavaScript', evidence: 'QueueLess, Parivaar Saathi' },
+      { name: 'TypeScript', evidence: 'Sajag, this portfolio' },
+      { name: 'Java', evidence: 'Coursework' },
+      { name: 'SQL', evidence: 'Cloudflare D1, DBMS' },
+    ],
+  },
+  {
+    id: 'web',
+    name: 'Web Development',
+    short: 'Web',
+    color: '#B6F0A0',
+    summary: 'Full-stack and real-time web: from REST and WebSockets to 3D in the browser.',
+    skills: [
+      { name: 'React', evidence: 'QueueLess, FloodNet, MUDRA' },
+      { name: 'Node.js & Express', evidence: 'QueueLess' },
+      { name: 'MongoDB & Mongoose', evidence: 'QueueLess, internship' },
+      { name: 'MERN stack', evidence: 'Skillfied Mentor internship' },
+      { name: 'FastAPI', evidence: 'FloodNet, MUDRA' },
+      { name: 'REST APIs', evidence: 'QueueLess, internship' },
+      { name: 'WebSockets & Socket.io', evidence: 'MUDRA, QueueLess' },
+      { name: 'Three.js', evidence: 'MUDRA avatar, Desi Throttle, SiltLoop' },
+      { name: 'Tailwind CSS', evidence: 'QueueLess, FeederFleet' },
+      { name: 'React Native & Expo', evidence: 'Sajag' },
+      { name: 'HTML & CSS' },
+    ],
+  },
+  {
+    id: 'ai',
+    name: 'AI / Machine Learning',
+    short: 'AI / ML',
+    color: '#E9C7FF',
+    summary: 'Applied ML: sequence models, vision pipelines and retrieval-grounded assistants.',
+    skills: [
+      { name: 'PyTorch', evidence: 'MUDRA BiLSTM' },
+      { name: 'MediaPipe', evidence: 'MUDRA landmarks' },
+      { name: 'Sequence models (BiLSTM)', evidence: 'MUDRA, 339 signs' },
+      { name: 'Few-shot learning', evidence: 'MUDRA, 5-example signs' },
+      { name: 'Model evaluation', evidence: 'MUDRA held-out streams' },
+      { name: 'NumPy', evidence: 'FloodNet simulation' },
+      { name: 'Retrieval-Augmented Generation', evidence: 'Parivaar Saathi, Farmer Buddy repo' },
+      { name: 'Generative AI & agents', evidence: 'Parivaar Saathi LLM layer' },
+    ],
+  },
+  {
+    id: 'engineering',
+    name: 'Engineering',
+    short: 'Core CS & Hardware',
+    color: '#FFBE8A',
+    summary: 'Fundamentals and systems work, plus hands-on hardware prototyping.',
+    skills: [
+      { name: 'Data Structures & Algorithms', evidence: 'Coursework' },
+      { name: 'Database Management Systems', evidence: 'Coursework, QueueLess indexes' },
+      { name: 'Computer Networks', evidence: 'Coursework' },
+      { name: 'Concurrency control', evidence: 'QueueLess atomic "Call Next"' },
+      { name: 'JWT authentication', evidence: 'QueueLess, internship' },
+      { name: 'Integration testing', evidence: 'Vitest, pytest, Jest' },
+      { name: 'IoT & Raspberry Pi', evidence: 'Switchify' },
+      { name: 'Wireless sensor networks (LoRa, Wi-Fi)', evidence: 'Team Bit Flare hardware build' },
+      { name: 'Hardware prototyping', evidence: 'Switchify, SiltLoop sensor kit' },
+    ],
+  },
+  {
+    id: 'tools',
+    name: 'Tools & Cloud',
+    short: 'Tools',
+    color: '#FFE600',
+    summary: 'Shipping and operating what gets built.',
+    skills: [
+      { name: 'Git & GitHub' },
+      { name: 'GitHub Actions CI', evidence: 'QueueLess' },
+      { name: 'Docker', evidence: 'FloodNet, QueueLess' },
+      { name: 'Vercel', evidence: 'FloodNet, FeederFleet, Desi Throttle' },
+      { name: 'Render', evidence: 'QueueLess' },
+      { name: 'Cloudflare Pages & D1', evidence: 'Bit Flare site' },
+      { name: 'VS Code' },
+      { name: 'Figma' },
+      { name: 'Power BI' },
+    ],
+  },
+]
