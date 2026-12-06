@@ -311,6 +311,7 @@ export const projects: Project[] = [
       img('parivaarsaathi-4.webp', 'Parivaar Saathi district map of nearby opportunities'),
     ],
     status: 'Hackathon prototype',
+    live: 'https://parivaarsaathi.onrender.com',
     github: 'https://github.com/Addy-coder786/Parivaar_Saathi',
     builtWith: 'Team Bitflare',
   },
