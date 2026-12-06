@@ -203,7 +203,7 @@ export const projects: Project[] = [
     ],
     stack: ['Raspberry Pi', 'Relay control', 'Edge voice processing', 'Web dashboard'],
     images: [
-      img('switchify-1.webp', 'Switchify module and dashboard'),
+      img('switchify-cover.webp', 'Switchify module and dashboard'),
       img('switchify-2.webp', 'Switchify dashboard showing relays and energy use'),
     ],
     status: 'Hackathon prototype',
